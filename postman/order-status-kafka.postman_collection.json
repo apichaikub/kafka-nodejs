@@ -1,0 +1,58 @@
+{
+  "info": {
+    "_postman_id": "b7e2a1c4-6f3d-4a2e-9c1a-order-status-kafka",
+    "name": "Order Status Kafka POC",
+    "description": "Producer/consumer HTTP API for the update-order-status Kafka topic.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Publish Order Statuses (batch)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  { \"orderId\": \"{{orderId}}\", \"status\": \"SHIPPED\" },\n  { \"orderId\": \"{{orderId}}\", \"status\": \"DELIVERED\" }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/orders/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["orders", "status"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Order Status Log",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/orders/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["orders", "status"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

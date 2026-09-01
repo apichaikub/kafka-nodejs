@@ -1,0 +1,17 @@
+{
+  "name": "order-status-kafka-app",
+  "version": "1.0.0",
+  "description": "Node.js 24 service that publishes and consumes order status updates via Kafka",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-rdkafka": "^3.6.1"
+  }
+}
