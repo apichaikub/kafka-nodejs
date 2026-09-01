@@ -31,7 +31,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "[\n  { \"orderId\": \"{{orderId}}\", \"status\": \"SHIPPED\" },\n  { \"orderId\": \"{{orderId}}\", \"status\": \"DELIVERED\" }\n]"
+          "raw": "[\n  { \"orderId\": \"1001\", \"status\": \"CREATED\" },\n  { \"orderId\": \"1002\", \"status\": \"PAID\" },\n  { \"orderId\": \"1003\", \"status\": \"SHIPPED\" },\n  { \"orderId\": \"1004\", \"status\": \"DELIVERED\" },\n  { \"orderId\": \"1005\", \"status\": \"CANCELLED\" }\n]"
         },
         "url": {
           "raw": "{{baseUrl}}/orders/status",
